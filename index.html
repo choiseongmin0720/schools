@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>School Meal Finder</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="container topbar__inner">
+          <a class="brand" href="#/">
+            <span class="brand__logo" aria-hidden="true">🍚</span>
+            <span class="brand__text">School Meal Finder</span>
+          </a>
+          <div class="topbar__actions">
+            <button id="toggleThemeBtn" class="btn btn--ghost" type="button" title="다크모드">
+              테마
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="view" class="view container" aria-live="polite"></main>
+
+      <footer class="footer">
+        <div class="container footer__inner">
+          <div class="footer__row">
+            <span class="muted">데이터: 교육부 NEIS Open API</span>
+            <a class="link" href="#/">홈</a>
+          </div>
+          <div class="footer__row muted">
+            API 키는 브라우저에 노출됩니다. 개인 키는 공유하지 마세요.
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

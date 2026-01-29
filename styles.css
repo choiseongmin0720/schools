@@ -1,0 +1,572 @@
+/* Base */
+.hidden {
+  display: none !important;
+}
+
+:root {
+  --bg: #f6f8fc;
+  --panel: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: rgba(15, 23, 42, 0.12);
+  --primary: #2563eb;
+  --primary-weak: rgba(37, 99, 235, 0.12);
+  --danger: #ef4444;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --panel: #0f1a2f;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: rgba(229, 231, 235, 0.14);
+  --primary: #60a5fa;
+  --primary-weak: rgba(96, 165, 250, 0.14);
+  --danger: #fb7185;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.26);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 700px at 10% 0%, var(--primary-weak), transparent 55%),
+    radial-gradient(900px 600px at 90% 10%, rgba(34, 197, 94, 0.1), transparent 55%),
+    var(--bg);
+}
+
+#app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 860px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+.view {
+  flex: 1;
+  padding-top: 18px;
+  padding-bottom: 34px;
+}
+
+@media (min-width: 860px) {
+  .view {
+    padding-top: 22px;
+    padding-bottom: 44px;
+  }
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 0;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 74%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+
+.brand__logo {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.brand__text {
+  font-size: 16px;
+}
+
+.topbar__actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Panels & layout rhythm */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 860px) {
+  .grid {
+    gap: 16px;
+  }
+}
+
+.grid--2 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 860px) {
+  .grid--2 {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.section {
+  padding: 16px;
+}
+
+@media (min-width: 860px) {
+  .section {
+    padding: 18px;
+  }
+}
+
+.section h2 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.hero {
+  padding: 18px 16px;
+}
+
+@media (min-width: 860px) {
+  .hero {
+    padding: 22px 18px;
+  }
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.row--between {
+  justify-content: space-between;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  outline: none;
+  background: var(--panel);
+  color: var(--text);
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: color-mix(in srgb, var(--text) 20%, var(--border));
+}
+
+.btn--primary {
+  background: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 50%, black);
+  color: white;
+}
+
+.btn--primary:hover {
+  filter: brightness(0.98);
+}
+
+.btn--ghost {
+  background: transparent;
+}
+
+.btn--danger {
+  background: color-mix(in srgb, var(--danger) 12%, var(--panel));
+  border-color: color-mix(in srgb, var(--danger) 30%, var(--border));
+}
+
+.pill {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.kicker {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+.card {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.link {
+  color: var(--primary);
+  font-weight: 650;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.menu {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+.notice {
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  background: color-mix(in srgb, var(--panel) 86%, transparent);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 74%, transparent);
+}
+
+.footer__inner {
+  padding-top: 12px;
+  padding-bottom: 18px;
+}
+
+.footer__row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+/* Skeleton */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--panel) 82%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  min-height: 64px;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--text) 6%, transparent),
+    transparent
+  );
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Weekly calendar (meal) */
+.weekCal {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 860px) {
+  .weekCal {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    padding-bottom: 2px;
+  }
+}
+
+.weekCal__cell {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
+  border-radius: 16px;
+  padding: 10px;
+  /* 모든 요일 박스 높이 통일 (내부 스크롤 최소화) */
+  height: clamp(210px, 30vh, 280px);
+  display: flex;
+  flex-direction: column;
+}
+
+.weekCal__cell--today {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.weekCal__cellHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.weekCal__dow {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.weekCal__date {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.weekCal__meals {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.weekCal__meal {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 6px 7px;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  overflow: visible;
+}
+
+/* 급식 있음/없음 박스 높이 차등 */
+.weekCal__meal--has {
+  /* 급식이 있는 박스만 약간 더 여유 있게 */
+  min-height: 72px;
+}
+
+.weekCal__mealHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.weekCal__mealLabel {
+  font-weight: 850;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  margin-bottom: 0;
+}
+
+.weekCal__more {
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 750;
+  font-size: 12px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.weekCal__menu {
+  margin: 0;
+  padding-left: 14px;
+  line-height: 1.28;
+  font-size: 12px;
+  /* 요일 칸 내부 스크롤로 전체 표시 */
+  overflow: visible;
+}
+
+.weekCal__empty {
+  font-size: 12px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.modal__panel {
+  position: relative;
+  margin: 10vh auto 0;
+  max-width: 640px;
+  width: calc(100% - 32px);
+  max-height: 80vh;
+  overflow: hidden;
+}
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal__title {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.modal__subtitle {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.modal__body {
+  padding: 12px 14px 14px;
+  overflow: auto;
+  max-height: calc(80vh - 64px);
+}
+
